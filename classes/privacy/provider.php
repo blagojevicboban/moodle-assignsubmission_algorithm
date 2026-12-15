@@ -37,7 +37,6 @@ class provider implements
     \core_privacy\local\metadata\provider,
     \mod_assign\privacy\assignsubmission_provider,
     \mod_assign\privacy\assignsubmission_user_provider {
-
     /**
      * Describe personal data stored by this plugin.
      *

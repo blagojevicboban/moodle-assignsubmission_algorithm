@@ -1,0 +1,44 @@
+<div>
+  <p><strong>Algorithm flowchart submission: students draw and run flowcharts as an assignment</strong></p>
+  <p><em>Students build a Flowgorithm-style flowchart in the Algorithm editor and submit it as their assignment. The teacher opens every submission in the grader as a flowchart that can be run and stepped through.</em></p>
+  <div>
+    <a href="https://github.com/blagojevicboban/moodle-assignsubmission_algorithm/actions/workflows/ci.yml" target="_blank" rel="noreferrer noopener"><img src="https://github.com/blagojevicboban/moodle-assignsubmission_algorithm/actions/workflows/ci.yml/badge.svg" alt="Moodle Plugin CI"></a>
+    <a href="https://moodle.org" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg" alt="Moodle 4.5 to 5.3"></a>
+    <a href="https://github.com/blagojevicboban/moodle-assignsubmission_algorithm" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License GPL v3"></a>
+  </div>
+
+  <hr>
+  <p><strong>What's New in v0.1.0</strong></p>
+  <ul>
+    <li><strong>First release:</strong> the flowchart as an assignment submission, the runnable viewer for the teacher, exam mode, backup and restore, the Privacy API, and PHPUnit tests.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Core features</strong></p>
+  <ul>
+    <li><strong>Flowchart editor in the assignment:</strong> the same editor as in the Algorithm plugins: blocks for Declare, Assign, Input, Output, If, While, For, Do-While, Switch and function calls, with drag and drop and keyboard control.</li>
+    <li><strong>For the teacher:</strong> each submission opens in the grader as a runnable viewer: Run, Step, a watch of the variables and the generated code, next to the rubric and the feedback.</li>
+    <li><strong>Exam mode:</strong> a setting of the assignment hides the generated code and the .fprg import and export from students.</li>
+    <li><strong>Standard Moodle behaviour:</strong> drafts and new attempts, copy of a submission, marking workflow, backup and restore, the privacy export and deletion work as in any assignment.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Requirements</strong></p>
+  <ul>
+    <li><strong>Moodle:</strong> 4.5 LTS to 5.3.</li>
+    <li><strong>Algorithm (flowchart) for TinyMCE</strong> (tiny_algorithm) 2.46.0 or newer: provides the editor and the runner. Install it first.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Setup</strong></p>
+  <p>In the settings of an assignment, under Submission types, enable <strong>Algorithm flowchart</strong>.</p>
+
+  <hr>
+  <p><strong>Privacy</strong></p>
+  <p>The flowchart is stored with the submission and is included in the Moodle privacy export and deletion, backup and restore. Nothing is sent to an external service. Implements the Moodle Privacy API.</p>
+
+  <hr>
+  <p>Developed by <strong>Boban Blagojevi&#263;</strong>. Languages: en, sr_lt, sr_cr.<br>
+    Source and issues: <a href="https://github.com/blagojevicboban/moodle-assignsubmission_algorithm" target="_blank" rel="noreferrer noopener">github.com/blagojevicboban/moodle-assignsubmission_algorithm</a><br>
+    Licensed under the GNU GPL v3 or later.</p>
+</div>
