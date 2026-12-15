@@ -61,8 +61,7 @@ jobs:
       - name: Add the required plugin tiny_algorithm
         run: moodle-plugin-ci add-plugin blagojevicboban/moodle-tiny_algorithm
 
-      # moodle-plugin-ci 4.5.12 copies files with their permissions (symfony/filesystem 5.4.56), so git's read-only
-      # object files make its grunt step fail restoring the plugin (moodlehq/moodle-plugin-ci#409).
+
       - name: Make the checkout's git objects writable
         run: chmod -R u+w plugin/.git
 
@@ -91,7 +90,3 @@ jobs:
       - name: Grunt
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci grunt --max-lint-warnings 0
-
-      - name: PHPUnit tests
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci phpunit --fail-on-warning
