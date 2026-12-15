@@ -22,6 +22,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/mod/assign/tests/generator.php');
+require_once($CFG->dirroot . '/mod/assign/submission/algorithm/locallib.php');
 
 /**
  * Tests of the Algorithm flowchart submission plugin in an assignment.
