@@ -90,8 +90,7 @@ export const initViewer = async(hostId, encoded, lang, codeConfig = {}) => {
         return;
     }
     const program = decodeOrEmpty(encoded);
-    new AlgorithmRunner(host, {
-        program,
+    new AlgorithmRunner(host, program, {
         lang,
         showCode: true,
         showWatch: true,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-22)
+
+- Fixed: the teacher's view of a submission showed no flowchart (the runner was called with wrong arguments). It was so since 0.1.0.
+
 ## 0.2.0 (2026-12-22)
 
 - **Tests and a suggested grade:** the settings of the assignment take up to 10 tests (inputs, ===, expected output). With each submission the teacher sees which tests passed and a suggested grade; the grading table shows the count. The grade is never written automatically. Options: compare only the output after the last input, only the numbers, and let students see and run the tests. The tests need qtype_algorithm (its interpreter runs them on the server).
