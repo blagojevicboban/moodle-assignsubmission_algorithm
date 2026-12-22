@@ -128,6 +128,35 @@ final class locallib_test extends \advanced_testcase {
     }
 
     /**
+     * The graders see the results of the tests and a suggested grade; the student does not, and no grade is written.
+     */
+    public function test_tests_and_suggested_grade(): void {
+        global $DB;
+        if (!\assignsubmission_algorithm\local\testing::available()) {
+            $this->markTestSkipped('qtype_algorithm is not installed');
+        }
+        [$assign, $student, $plugin] = $this->setup_assignment();
+        $plugin->set_config('tests', "3\n===\n6\n---\n4\n===\n9");
+        $model = ['functions' => [['name' => 'Main', 'params' => [], 'body' => [
+            ['id' => 'a', 'type' => 'declare', 'name' => 'n', 'vartype' => 'Integer'],
+            ['id' => 'b', 'type' => 'input', 'target' => 'n'],
+            ['id' => 'c', 'type' => 'output', 'expr' => 'n * 2'],
+        ]]]];
+        $submission = $assign->get_user_submission($student->id, true);
+        $plugin->save($submission, (object) [\assign_submission_algorithm::FIELD => $this->encode($model)]);
+
+        $showlink = false;
+        $this->assertStringNotContainsString('1 of 2', $plugin->view_summary($submission, $showlink));
+
+        $this->setAdminUser();
+        $this->assertStringContainsString('1 of 2', $plugin->view_summary($submission, $showlink));
+        $view = $plugin->view($submission);
+        $this->assertStringContainsString('Suggested grade: 50 of 100', $view);
+        $this->assertStringContainsString('Test 2: failed', $view);
+        $this->assertSame(0, $DB->count_records('assign_grades'));
+    }
+
+    /**
      * Removing a submission deletes the record.
      */
     public function test_remove(): void {

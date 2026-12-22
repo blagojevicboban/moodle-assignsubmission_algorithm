@@ -22,6 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use assignsubmission_algorithm\local\testing;
+
 /**
  * Library class for the Algorithm submission plugin, extends the submission plugin base class.
  *
@@ -113,6 +115,79 @@ class assign_submission_algorithm extends assign_submission_plugin {
     }
 
     /**
+     * The tests of this assignment, none when the interpreter is not installed.
+     *
+     * @return array
+     */
+    public function get_tests(): array {
+        return testing::available() ? testing::parse((string) $this->get_config('tests'))['tests'] : [];
+    }
+
+    /**
+     * What the tests compare.
+     *
+     * @return array
+     */
+    private function check_options(): array {
+        $afterinput = $this->get_config('afterinput');
+        return ['afterinput' => $afterinput === false || (bool) $afterinput, 'numbers' => (bool) $this->get_config('numbers')];
+    }
+
+    /**
+     * Run the tests on a stored algorithm, for the people who grade.
+     *
+     * @param stdClass $record row of assignsubmission_algorithm
+     * @return array results of the tests; empty without tests, for others, or for an unreadable algorithm
+     */
+    private function graders_results(stdClass $record): array {
+        if (!has_capability('mod/assign:grade', $this->assignment->get_context())) {
+            return [];
+        }
+        $tests = $this->get_tests();
+        $model = $tests ? self::decode_model((string) $record->algorithm) : null;
+        return $model ? testing::run($model, $tests, $this->check_options()) : [];
+    }
+
+    /**
+     * How many tests passed and the grade they suggest, for the people who grade. The grade is not written anywhere.
+     *
+     * @param array $results
+     * @return string html
+     */
+    private function results_report(array $results): string {
+        $tests = $this->get_tests();
+        $passed = count(array_filter($results, fn($r) => $r['pass']));
+        $summary = ['passed' => $passed, 'total' => count($results)];
+        $html = html_writer::div(get_string('testssummary', 'assignsubmission_algorithm', (object) $summary), 'fw-bold');
+        $maxgrade = (float) $this->assignment->get_instance()->grade;
+        $suggested = testing::suggested_grade($passed, count($results), $maxgrade);
+        if ($suggested !== null) {
+            $html .= html_writer::div(get_string('suggestedgrade', 'assignsubmission_algorithm', (object) [
+                'grade' => format_float($suggested, 2, true, true),
+                'max' => format_float($maxgrade, 2, true, true),
+            ]));
+        }
+        $lines = '';
+        foreach ($results as $i => $result) {
+            $text = get_string($result['pass'] ? 'testpassed' : 'testfailed', 'assignsubmission_algorithm', $i + 1);
+            if (!$result['pass']) {
+                $detail = (object) [
+                    'inputs' => s($tests[$i]['inputs']),
+                    'expected' => s($tests[$i]['expected']),
+                    'actual' => s($result['error'] ?? $result['actual']),
+                ];
+                $text .= html_writer::tag(
+                    'div',
+                    get_string('testdetail', 'assignsubmission_algorithm', $detail),
+                    ['class' => 'small text-muted', 'style' => 'white-space: pre-wrap']
+                );
+            }
+            $lines .= html_writer::tag('li', $text);
+        }
+        return html_writer::div($html . html_writer::tag('ul', $lines), 'mb-2');
+    }
+
+    /**
      * Settings for this submission plugin in the assignment form.
      *
      * @param MoodleQuickForm $mform
@@ -127,6 +202,50 @@ class assign_submission_algorithm extends assign_submission_plugin {
         $mform->addHelpButton('assignsubmission_algorithm_hidetools', 'hidetools', 'assignsubmission_algorithm');
         $mform->setDefault('assignsubmission_algorithm_hidetools', (int) $this->get_config('hidetools'));
         $mform->hideIf('assignsubmission_algorithm_hidetools', 'assignsubmission_algorithm_enabled', 'notchecked');
+
+        if (!testing::available()) {
+            $mform->addElement(
+                'static',
+                'assignsubmission_algorithm_notests',
+                get_string('tests', 'assignsubmission_algorithm'),
+                get_string('testsneedqtype', 'assignsubmission_algorithm')
+            );
+            $mform->hideIf('assignsubmission_algorithm_notests', 'assignsubmission_algorithm_enabled', 'notchecked');
+            return;
+        }
+        $mform->addElement(
+            'textarea',
+            'assignsubmission_algorithm_tests',
+            get_string('tests', 'assignsubmission_algorithm'),
+            ['rows' => 8, 'cols' => 60, 'class' => 'text-monospace font-monospace']
+        );
+        $mform->addHelpButton('assignsubmission_algorithm_tests', 'tests', 'assignsubmission_algorithm');
+        $mform->setType('assignsubmission_algorithm_tests', PARAM_RAW);
+        $mform->setDefault('assignsubmission_algorithm_tests', (string) $this->get_config('tests'));
+        $mform->hideIf('assignsubmission_algorithm_tests', 'assignsubmission_algorithm_enabled', 'notchecked');
+        foreach (['afterinput' => 1, 'numbers' => 0, 'showtests' => 0] as $name => $default) {
+            $element = 'assignsubmission_algorithm_' . $name;
+            $mform->addElement('advcheckbox', $element, get_string($name, 'assignsubmission_algorithm'));
+            $mform->addHelpButton($element, $name, 'assignsubmission_algorithm');
+            $value = $this->get_config($name);
+            $mform->setDefault($element, $value === false ? $default : (int) $value);
+            $mform->hideIf($element, 'assignsubmission_algorithm_enabled', 'notchecked');
+        }
+    }
+
+    /**
+     * Check the tests of the settings form.
+     *
+     * @param array $data
+     * @param array $files
+     * @return array errors by field
+     */
+    public function settings_validation(array $data, array $files): array {
+        if (empty($data['assignsubmission_algorithm_enabled'])) {
+            return [];
+        }
+        $error = testing::parse((string) ($data['assignsubmission_algorithm_tests'] ?? ''))['error'];
+        return $error === '' ? [] : ['assignsubmission_algorithm_tests' => get_string($error, 'assignsubmission_algorithm')];
     }
 
     /**
@@ -137,6 +256,21 @@ class assign_submission_algorithm extends assign_submission_plugin {
      */
     public function save_settings(stdClass $data) {
         $this->set_config('hidetools', empty($data->assignsubmission_algorithm_hidetools) ? 0 : 1);
+        if (!testing::available()) {
+            return true;
+        }
+        $tests = (string) ($data->assignsubmission_algorithm_tests ?? '');
+        $error = testing::parse($tests)['error'];
+        if ($error !== '') {
+            // A Moodle that does not call settings_validation: the tests are not saved and the teacher is told why.
+            $this->set_error(get_string($error, 'assignsubmission_algorithm'));
+            return false;
+        }
+        $this->set_config('tests', $tests);
+        foreach (['afterinput', 'numbers', 'showtests'] as $name) {
+            $field = 'assignsubmission_algorithm_' . $name;
+            $this->set_config($name, empty($data->$field) ? 0 : 1);
+        }
         return true;
     }
 
@@ -173,6 +307,8 @@ class assign_submission_algorithm extends assign_submission_plugin {
             current_language(),
             !empty($this->get_config('hidetools')),
             $codeconfig,
+            $this->get_config('showtests') ? $this->get_tests() : [],
+            $this->check_options(),
         ]);
         return true;
     }
@@ -217,7 +353,17 @@ class assign_submission_algorithm extends assign_submission_plugin {
             return '';
         }
         $showviewlink = true;
-        return get_string('blockssummary', 'assignsubmission_algorithm', (int) $rec->blockcount);
+        $summary = get_string('blockssummary', 'assignsubmission_algorithm', (int) $rec->blockcount);
+        $results = $this->graders_results($rec);
+        if ($results) {
+            $passed = count(array_filter($results, fn($r) => $r['pass']));
+            $summary .= html_writer::div(get_string(
+                'testssummary',
+                'assignsubmission_algorithm',
+                (object) ['passed' => $passed, 'total' => count($results)]
+            ), 'small');
+        }
+        return $summary;
     }
 
     /**
@@ -240,7 +386,9 @@ class assign_submission_algorithm extends assign_submission_plugin {
             current_language(),
             $codeconfig,
         ]);
-        return html_writer::div('', 'assignsubmission_algorithm_container', ['id' => $hostid]);
+        $results = $this->graders_results($rec);
+        $report = $results ? $this->results_report($results) : '';
+        return $report . html_writer::div('', 'assignsubmission_algorithm_container', ['id' => $hostid]);
     }
 
     /**

@@ -18,6 +18,10 @@ Extract to `mod/assign/submission/algorithm` (`public/mod/assign/submission/algo
 
 In the settings of an assignment, under **Submission types**, enable **Algorithm flowchart**. The option *Hide generated code and file tools* hides the generated code and the .fprg import/export from students (useful for exams).
 
+## Tests and suggested grade
+
+With **[qtype_algorithm](https://github.com/blagojevicboban/moodle-qtype_algorithm)** installed, the settings of the assignment take up to 10 tests: the inputs, one per line, a line `===`, the expected output, and a line `---` between tests. The teacher sees the result of every test with each submission and a suggested grade, which is never written automatically. Students see and run the tests only when the teacher allows it.
+
 ## Privacy
 
 The flowchart is stored with the submission and is included in the Moodle privacy export and deletion, backup and restore. Nothing is sent to an external service.

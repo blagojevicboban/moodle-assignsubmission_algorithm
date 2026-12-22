@@ -23,6 +23,7 @@
 import {AlgorithmEditor} from 'tiny_algorithm/editor';
 import {AlgorithmRunner} from 'tiny_algorithm/runner';
 import {createProgram, deserialize, serialize} from 'tiny_algorithm/model';
+import {TestsPanel} from 'tiny_algorithm/tests';
 import {load as loadStrings} from 'tiny_algorithm/langstrings';
 
 /**
@@ -47,8 +48,10 @@ const decodeOrEmpty = (raw) => {
  * @param {string} lang UI language code
  * @param {boolean} hideTools hide code panel and file import/export
  * @param {Object} [codeConfig] site/course code language settings
+ * @param {Array} [tests] tests the student may run, [{inputs, expected}]
+ * @param {Object} [check] what the tests compare
  */
-export const initEditor = async(hostId, fieldName, lang, hideTools = false, codeConfig = {}) => {
+export const initEditor = async(hostId, fieldName, lang, hideTools = false, codeConfig = {}, tests = [], check = {}) => {
     await loadStrings();
     const host = document.getElementById(hostId);
     const input = document.querySelector(`input[name="${fieldName}"]`);
@@ -59,13 +62,17 @@ export const initEditor = async(hostId, fieldName, lang, hideTools = false, code
     const editor = new AlgorithmEditor(host, {
         program,
         lang,
-        hideTools: Boolean(hideTools),
+        showCode: !hideTools,
+        fileTools: !hideTools,
         codeConfig,
         onChange: (updated) => {
             input.value = serialize(updated);
         },
     });
     input.value = serialize(editor.getProgram());
+    if (tests.length) {
+        new TestsPanel(host, {tests, mode: 'student', lang, check, codeConfig, getProgram: () => editor.getProgram()});
+    }
 };
 
 /**

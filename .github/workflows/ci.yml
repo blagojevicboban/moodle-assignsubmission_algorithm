@@ -61,6 +61,9 @@ jobs:
       - name: Add the required plugin tiny_algorithm
         run: moodle-plugin-ci add-plugin blagojevicboban/moodle-tiny_algorithm
 
+      # The tests of submissions run with its interpreter.
+      - name: Add the optional plugin qtype_algorithm
+        run: moodle-plugin-ci add-plugin blagojevicboban/moodle-qtype_algorithm
 
       - name: Make the checkout's git objects writable
         run: chmod -R u+w plugin/.git
