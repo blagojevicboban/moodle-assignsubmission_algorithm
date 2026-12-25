@@ -1,5 +1,7 @@
 # Algorithm Flowchart Submission (Moodle Assignment Submission Plugin)
 
+**Website:** [Algorithm on CodeLab Edu](https://codelabedu.com/flowchart-algorithm-moodle) · [playground](https://codelabedu.com/play-algorithm) · [free question packs](https://codelabedu.com/packs)
+
 [![Moodle Plugin CI](https://github.com/blagojevicboban/moodle-assignsubmission_algorithm/actions/workflows/ci.yml/badge.svg)](https://github.com/blagojevicboban/moodle-assignsubmission_algorithm/actions/workflows/ci.yml)
 
 **Algorithm flowchart** (`assignsubmission_algorithm`) lets students draw, run and submit Flowgorithm-style algorithm flowcharts directly inside a Moodle **Assignment**, and lets teachers run and step through each submission right inside the Moodle Grader interface alongside rubrics and feedback.
