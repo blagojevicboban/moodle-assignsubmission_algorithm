@@ -155,36 +155,41 @@ class assign_submission_algorithm extends assign_submission_plugin {
      * @return string html
      */
     private function results_report(array $results): string {
+        global $OUTPUT;
         $tests = $this->get_tests();
         $passed = count(array_filter($results, fn($r) => $r['pass']));
-        $summary = ['passed' => $passed, 'total' => count($results)];
-        $html = html_writer::div(get_string('testssummary', 'assignsubmission_algorithm', (object) $summary), 'fw-bold');
+        $summary = get_string(
+            'testssummary',
+            'assignsubmission_algorithm',
+            (object) ['passed' => $passed, 'total' => count($results)]
+        );
         $maxgrade = (float) $this->assignment->get_instance()->grade;
-        $suggested = testing::suggested_grade($passed, count($results), $maxgrade);
-        if ($suggested !== null) {
-            $html .= html_writer::div(get_string('suggestedgrade', 'assignsubmission_algorithm', (object) [
-                'grade' => format_float($suggested, 2, true, true),
-                'max' => format_float($maxgrade, 2, true, true),
-            ]));
-        }
-        $lines = '';
+        $suggestedval = testing::suggested_grade($passed, count($results), $maxgrade);
+        $suggested = $suggestedval !== null ? get_string('suggestedgrade', 'assignsubmission_algorithm', (object) [
+            'grade' => format_float($suggestedval, 2, true, true),
+            'max' => format_float($maxgrade, 2, true, true),
+        ]) : '';
+        $items = [];
         foreach ($results as $i => $result) {
-            $text = get_string($result['pass'] ? 'testpassed' : 'testfailed', 'assignsubmission_algorithm', $i + 1);
+            $detail = '';
             if (!$result['pass']) {
-                $detail = (object) [
-                    'inputs' => s($tests[$i]['inputs']),
-                    'expected' => s($tests[$i]['expected']),
-                    'actual' => s($result['error'] ?? $result['actual']),
-                ];
-                $text .= html_writer::tag(
-                    'div',
-                    get_string('testdetail', 'assignsubmission_algorithm', $detail),
-                    ['class' => 'small text-muted', 'style' => 'white-space: pre-wrap']
-                );
+                $detail = get_string('testdetail', 'assignsubmission_algorithm', (object) [
+                    'inputs' => $tests[$i]['inputs'],
+                    'expected' => $tests[$i]['expected'],
+                    'actual' => $result['error'] ?? $result['actual'],
+                ]);
             }
-            $lines .= html_writer::tag('li', $text);
+            $items[] = [
+                'label' => get_string($result['pass'] ? 'testpassed' : 'testfailed', 'assignsubmission_algorithm', $i + 1),
+                'hasdetail' => $detail !== '',
+                'detail' => $detail,
+            ];
         }
-        return html_writer::div($html . html_writer::tag('ul', $lines), 'mb-2');
+        return $OUTPUT->render_from_template('assignsubmission_algorithm/test_results', [
+            'summary' => $summary,
+            'suggested' => $suggested,
+            'items' => $items,
+        ]);
     }
 
     /**
