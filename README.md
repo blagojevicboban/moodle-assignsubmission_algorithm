@@ -10,7 +10,7 @@
 
 - **Moodle**: 4.5 LTS to 5.3
 - **PHP**: 8.2+
-- **[tiny_algorithm](https://github.com/blagojevicboban/moodle-tiny_algorithm)** 2.46.0 or newer: must be installed first (it provides the editor and the runner)
+- **[tiny_algorithm](https://github.com/blagojevicboban/moodle-tiny_algorithm)** 2.49.0 or newer: must be installed first (it provides the editor and the runner)
 
 ## Installation
 
