@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Stocke l\'organigramme d\'algorithme
 $string['showtests'] = 'Les élèves voient les tests';
 $string['showtests_help'] = 'Si coché, les élèves voient les entrées et les sorties attendues sous l\'éditeur et peuvent lancer les tests avant de remettre leur travail.';
 $string['suggestedgrade'] = 'Note suggérée : {$a->grade} sur {$a->max}. Elle n\'est pas enregistrée ; saisissez la note vous-même.';
+$string['template'] = 'Organigramme de départ (facultatif)';
+$string['template_help'] = 'Diagramme initial facultatif fourni aux élèves lorsqu\'ils commencent leur remise. Vous pouvez verrouiller les blocs qu\'ils ne doivent pas modifier.';
 $string['testdetail'] = 'Entrées : {$a->inputs}
 Attendu : {$a->expected}
 Obtenu : {$a->actual}';

@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Stores the flowchart algorithm submi
 $string['showtests'] = 'Students see the tests';
 $string['showtests_help'] = 'If checked, students see the inputs and the expected outputs under the editor and can run the tests before they submit.';
 $string['suggestedgrade'] = 'Suggested grade: {$a->grade} of {$a->max}. It is not saved; enter the grade yourself.';
+$string['template'] = 'Starter flowchart (optional)';
+$string['template_help'] = 'Optional starting diagram given to students when they begin their submission. You can lock blocks that students should not change.';
 $string['testdetail'] = 'Inputs: {$a->inputs}
 Expected: {$a->expected}
 Got: {$a->actual}';

@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Armazena o fluxograma de algoritmo e
 $string['showtests'] = 'Os alunos veem os testes';
 $string['showtests_help'] = 'Se marcado, os alunos veem as entradas e saídas esperadas abaixo do editor e podem executar os testes antes de enviar.';
 $string['suggestedgrade'] = 'Nota sugerida: {$a->grade} de {$a->max}. Ela não é salva; insira a nota manualmente.';
+$string['template'] = 'Fluxograma inicial (opcional)';
+$string['template_help'] = 'Diagrama inicial opcional fornecido aos alunos ao iniciar o envio. Você pode bloquear os blocos que os alunos não devem alterar.';
 $string['testdetail'] = 'Entradas: {$a->inputs}
 Esperado: {$a->expected}
 Obtido: {$a->actual}';

@@ -194,6 +194,7 @@ class assign_submission_algorithm extends assign_submission_plugin {
      * @return void
      */
     public function get_settings(MoodleQuickForm $mform) {
+        global $PAGE;
         $mform->addElement(
             'advcheckbox',
             'assignsubmission_algorithm_hidetools',
@@ -202,6 +203,24 @@ class assign_submission_algorithm extends assign_submission_plugin {
         $mform->addHelpButton('assignsubmission_algorithm_hidetools', 'hidetools', 'assignsubmission_algorithm');
         $mform->setDefault('assignsubmission_algorithm_hidetools', (int) $this->get_config('hidetools'));
         $mform->hideIf('assignsubmission_algorithm_hidetools', 'assignsubmission_algorithm_enabled', 'notchecked');
+
+        $template = (string) $this->get_config('template');
+        $mform->addElement('hidden', 'assignsubmission_algorithm_template', $template);
+        $mform->setType('assignsubmission_algorithm_template', PARAM_RAW);
+        $tplhostid = 'assignsubmission_algorithm_template_host';
+        $mform->addElement(
+            'static',
+            'assignsubmission_algorithm_template_box',
+            get_string('template', 'assignsubmission_algorithm'),
+            html_writer::div('', 'assignsubmission_algorithm_container', ['id' => $tplhostid])
+        );
+        $mform->addHelpButton('assignsubmission_algorithm_template_box', 'template', 'assignsubmission_algorithm');
+        $mform->hideIf('assignsubmission_algorithm_template_box', 'assignsubmission_algorithm_enabled', 'notchecked');
+        $PAGE->requires->js_call_amd('assignsubmission_algorithm/editor', 'initTemplateEditor', [
+            $tplhostid,
+            'assignsubmission_algorithm_template',
+            current_language(),
+        ]);
 
         if (!testing::available()) {
             $mform->addElement(
@@ -256,6 +275,9 @@ class assign_submission_algorithm extends assign_submission_plugin {
      */
     public function save_settings(stdClass $data) {
         $this->set_config('hidetools', empty($data->assignsubmission_algorithm_hidetools) ? 0 : 1);
+        $tpl = trim((string) ($data->assignsubmission_algorithm_template ?? ''));
+        $tplmodel = $tpl !== '' ? self::decode_model($tpl) : null;
+        $this->set_config('template', ($tplmodel && self::count_blocks($tplmodel) > 0) ? $tpl : '');
         if (!testing::available()) {
             return true;
         }
@@ -290,6 +312,9 @@ class assign_submission_algorithm extends assign_submission_plugin {
             if ($rec && !empty($rec->algorithm)) {
                 $stored = (string) $rec->algorithm;
             }
+        }
+        if ($stored === '') {
+            $stored = (string) $this->get_config('template');
         }
         $mform->addElement('hidden', self::FIELD, $stored);
         $mform->setType(self::FIELD, PARAM_RAW);
@@ -430,6 +455,25 @@ class assign_submission_algorithm extends assign_submission_plugin {
         global $DB;
         $DB->delete_records('assignsubmission_algorithm', ['submission' => (int) $submission->id]);
         return true;
+    }
+
+    /**
+     * Produce a downloadable JSON file for each submission (used by "Download all submissions").
+     *
+     * @param stdClass $submission
+     * @param stdClass $user
+     * @return array filename => content
+     */
+    public function get_files(stdClass $submission, stdClass $user) {
+        $rec = $this->get_algorithm_record((int) $submission->id);
+        if (!$rec || empty($rec->algorithm)) {
+            return [];
+        }
+        $model = self::decode_model((string) $rec->algorithm);
+        if (!$model) {
+            return [];
+        }
+        return ['algorithm.json' => [json_encode($model, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)]];
     }
 
     /**

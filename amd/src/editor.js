@@ -97,3 +97,33 @@ export const initViewer = async(hostId, encoded, lang, codeConfig = {}) => {
         codeConfig,
     });
 };
+
+/**
+ * Mount the teacher's starter template editor (with block locking enabled) inside assignment settings.
+ *
+ * @param {string} hostId container element id
+ * @param {string} fieldName hidden input name
+ * @param {string} lang UI language code
+ */
+export const initTemplateEditor = async(hostId, fieldName, lang) => {
+    await loadStrings();
+    const host = document.getElementById(hostId);
+    const input = document.querySelector(`input[name="${fieldName}"]`);
+    if (!host || !input) {
+        return;
+    }
+    const program = decodeOrEmpty(input.value);
+    const editor = new AlgorithmEditor(host, {
+        program,
+        lang,
+        showCode: false,
+        fileTools: true,
+        lockTools: true,
+        onChange: (updated) => {
+            input.value = serialize(updated);
+        },
+    });
+    if (input.value) {
+        input.value = serialize(editor.getProgram());
+    }
+};

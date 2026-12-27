@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Shranjuje diagram poteka algoritma, 
 $string['showtests'] = 'Učenci vidijo teste';
 $string['showtests_help'] = 'Če je označeno, učenci vidijo vhode in pričakovane izhode pod urejevalnikom ter lahko zaženejo teste pred oddajo.';
 $string['suggestedgrade'] = 'Predlagana ocena: {$a->grade} od {$a->max}. Ni shranjena; vnesite oceno sami.';
+$string['template'] = 'Začetni diagram poteka (izbirno)';
+$string['template_help'] = 'Izbirni začetni diagram, ki ga učenci dobijo ob začetku oddaje. Bloke, ki jih učenci ne smejo spreminjati, lahko zaklenete.';
 $string['testdetail'] = 'Vhodi: {$a->inputs}
 Pričakovano: {$a->expected}
 Dobljeno: {$a->actual}';

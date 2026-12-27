@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Przechowuje schemat blokowy algorytm
 $string['showtests'] = 'Uczniowie widzą testy';
 $string['showtests_help'] = 'Jeśli zaznaczone, uczniowie widzą dane wejściowe i oczekiwane wyjścia pod edytorem i mogą uruchomić testy przed wysłaniem pracy.';
 $string['suggestedgrade'] = 'Sugerowana ocena: {$a->grade} z {$a->max}. Nie jest zapisywana; wpisz ocenę samodzielnie.';
+$string['template'] = 'Schemat początkowy (opcjonalnie)';
+$string['template_help'] = 'Opcjonalny schemat początkowy przekazywany uczniom na starcie pracy. Możesz zablokować bloki, których uczniowie nie powinni zmieniać.';
 $string['testdetail'] = 'Wejście: {$a->inputs}
 Oczekiwane: {$a->expected}
 Otrzymane: {$a->actual}';

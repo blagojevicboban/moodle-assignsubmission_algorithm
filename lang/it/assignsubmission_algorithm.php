@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Memorizza il diagramma di flusso del
 $string['showtests'] = 'Gli studenti vedono i test';
 $string['showtests_help'] = 'Se selezionato, gli studenti vedono input e output attesi sotto l\'editor e possono eseguire i test prima di consegnare.';
 $string['suggestedgrade'] = 'Voto suggerito: {$a->grade} su {$a->max}. Non viene salvato; inserisci tu il voto.';
+$string['template'] = 'Diagramma di flusso iniziale (opzionale)';
+$string['template_help'] = 'Diagramma iniziale opzionale fornito agli studenti all\'inizio della consegna. Puoi bloccare i blocchi che gli studenti non devono modificare.';
 $string['testdetail'] = 'Input: {$a->inputs}
 Atteso: {$a->expected}
 Ottenuto: {$a->actual}';

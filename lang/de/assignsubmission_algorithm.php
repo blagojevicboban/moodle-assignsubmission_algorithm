@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Speichert das für jeden Aufgabenver
 $string['showtests'] = 'Lernende sehen die Tests';
 $string['showtests_help'] = 'Wenn aktiviert, sehen Lernende die Eingaben und erwarteten Ausgaben unter dem Editor und können die Tests vor der Abgabe ausführen.';
 $string['suggestedgrade'] = 'Bewertungsvorschlag: {$a->grade} von {$a->max}. Wird nicht gespeichert; geben Sie die Bewertung selbst ein.';
+$string['template'] = 'Start-Flussdiagramm (optional)';
+$string['template_help'] = 'Optionales Startdiagramm, das Lernende zu Beginn ihrer Abgabe erhalten. Sie können Blöcke sperren, die nicht verändert werden dürfen.';
 $string['testdetail'] = 'Eingaben: {$a->inputs}
 Erwartet: {$a->expected}
 Erhalten: {$a->actual}';

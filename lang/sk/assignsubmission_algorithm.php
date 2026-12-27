@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Ukladá vývojový diagram algoritmu
 $string['showtests'] = 'Študenti vidia testy';
 $string['showtests_help'] = 'Ak je začiarknuté, študenti vidia vstupy a očakávané výstupy pod editorom a môžu spustiť testy pred odovzdaním.';
 $string['suggestedgrade'] = 'Navrhovaná známka: {$a->grade} z {$a->max}. Nie je uložená; zadajte známku sami.';
+$string['template'] = 'Počiatočný vývojový diagram (voliteľné)';
+$string['template_help'] = 'Voliteľný počiatočný diagram, ktorý študenti dostanú na začiatku odovzdania. Môžete zamknúť bloky, ktoré študenti nemajú meniť.';
 $string['testdetail'] = 'Vstupy: {$a->inputs}
 Očakávané: {$a->expected}
 Získané: {$a->actual}';

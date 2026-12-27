@@ -48,6 +48,8 @@ $string['privacy:metadata:tablepurpose'] = 'Čuva dijagram toka algoritma predat
 $string['showtests'] = 'Učenici vide testove';
 $string['showtests_help'] = 'Ako je uključeno, učenici ispod editora vide ulaze i očekivane ispise i mogu da pokrenu testove pre predaje.';
 $string['suggestedgrade'] = 'Predlog ocene: {$a->grade} od {$a->max}. Nije upisan; ocenu unesite sami.';
+$string['template'] = 'Početni dijagram toka (opciono)';
+$string['template_help'] = 'Opcioni početni dijagram koji učenici dobijaju kada započnu predaju. Možete zaključati blokove koje učenici ne smeju menjati.';
 $string['testdetail'] = 'Ulazi: {$a->inputs}
 Očekivano: {$a->expected}
 Dobijeno: {$a->actual}';
