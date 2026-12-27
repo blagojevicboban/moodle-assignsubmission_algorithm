@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-27)
+
+- **Starter flowchart template:** teachers can provide an optional starting diagram (with locked blocks) in the assignment settings, pre-filled for new student submissions.
+- **Bulk download of submissions:** *Download all submissions* now includes each student's flowchart as `algorithm.json`.
+- **Mustache template:** test results and suggested grade are rendered via `templates/test_results.mustache`.
+- **15 languages & Behat test:** expanded translations from 3 to all 15 languages of the Algorithm family and added a baseline Behat test (`tests/behat/submission.feature`).
+- Requires tiny_algorithm 2.49.0.
+
 ## 0.2.1 (2026-12-22)
 
 - Fixed: the teacher's view of a submission showed no flowchart (the runner was called with wrong arguments). It was so since 0.1.0.
