@@ -47,15 +47,15 @@ $string['privacy:metadata:submissionpurpose'] = 'El ID de entrega que vincula la
 $string['privacy:metadata:tablepurpose'] = 'Almacena el diagrama de flujo del algoritmo entregado en cada intento de tarea.';
 $string['showtests'] = 'Los estudiantes ven las pruebas';
 $string['showtests_help'] = 'Si está marcado, los estudiantes ven las entradas y salidas esperadas debajo del editor y pueden ejecutar las pruebas antes de entregar.';
-$string['suggestedgrade'] = 'Calificación sugerida: {$a->grade} de {$a->max}. No se guarda; introdúcela tú mismo.';
+$string['suggestedgrade'] = 'Calificación sugerida: {$a->grade} de {$a->max}. No se guarda; introdúzcala usted mismo.';
 $string['template'] = 'Diagrama de flujo inicial (opcional)';
-$string['template_help'] = 'Diagrama inicial opcional que reciben los estudiantes al comenzar su entrega. Puedes bloquear los bloques que no deban modificar.';
+$string['template_help'] = 'Diagrama inicial opcional que reciben los estudiantes al comenzar su entrega. Puede bloquear los bloques que no deban modificar.';
 $string['testdetail'] = 'Entradas: {$a->inputs}
 Esperado: {$a->expected}
 Obtenido: {$a->actual}';
 $string['testfailed'] = 'Prueba {$a}: fallida';
 $string['testpassed'] = 'Prueba {$a}: aprobada';
 $string['tests'] = 'Pruebas';
-$string['tests_help'] = 'Las pruebas se ejecutan sobre el algoritmo del estudiante y sugieren una calificación. Escribe las entradas (una por línea), luego una línea con === y después la salida esperada. Coloca una línea con --- entre pruebas, hasta 10 pruebas. El profesor ve el resultado de cada prueba junto a la entrega; la calificación nunca se guarda automáticamente.';
-$string['testsneedqtype'] = 'Para probar entregas, instala el tipo de pregunta Algorithm (qtype_algorithm): las pruebas se ejecutan con su intérprete.';
+$string['tests_help'] = 'Las pruebas se ejecutan sobre el algoritmo del estudiante y sugieren una calificación. Escriba las entradas (una por línea), luego una línea con === y después la salida esperada. Coloque una línea con --- entre pruebas, hasta 10 pruebas. El profesor ve el resultado de cada prueba junto a la entrega; la calificación nunca se guarda automáticamente.';
+$string['testsneedqtype'] = 'Para probar entregas, instale el tipo de pregunta Algorithm (qtype_algorithm): las pruebas se ejecutan con su intérprete.';
 $string['testssummary'] = 'Pruebas aprobadas: {$a->passed} de {$a->total}';
