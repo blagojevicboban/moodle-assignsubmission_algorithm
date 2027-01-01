@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'assignsubmission_algorithm';
-$plugin->version   = 2026122700;
+$plugin->version   = 2027010100;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.3.0';
+$plugin->release   = '0.3.1';
 $plugin->dependencies = ['tiny_algorithm' => 2026122700];

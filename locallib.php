@@ -324,22 +324,23 @@ class assign_submission_algorithm extends assign_submission_plugin {
         $mform->addElement('hidden', self::FIELD, $stored);
         $mform->setType(self::FIELD, PARAM_RAW);
         $hostid = 'assignsubmission_algorithm_editor_' . ($submission ? (int) $submission->id : 0);
+        $codeconfig = \tiny_algorithm\local\code_language::for_context($this->assignment->get_context());
         $mform->addElement(
             'static',
             'assignsubmission_algorithm_host',
             get_string('algorithm', 'assignsubmission_algorithm'),
-            html_writer::div('', 'assignsubmission_algorithm_container', ['id' => $hostid])
+            html_writer::div('', 'assignsubmission_algorithm_container', [
+                'id' => $hostid,
+                'data-settings' => json_encode([
+                    'lang' => current_language(),
+                    'hideTools' => !empty($this->get_config('hidetools')),
+                    'codeConfig' => $codeconfig,
+                    'tests' => $this->get_config('showtests') ? $this->get_tests() : [],
+                    'check' => $this->check_options(),
+                ]),
+            ])
         );
-        $codeconfig = \tiny_algorithm\local\code_language::for_context($this->assignment->get_context());
-        $PAGE->requires->js_call_amd('assignsubmission_algorithm/editor', 'initEditor', [
-            $hostid,
-            self::FIELD,
-            current_language(),
-            !empty($this->get_config('hidetools')),
-            $codeconfig,
-            $this->get_config('showtests') ? $this->get_tests() : [],
-            $this->check_options(),
-        ]);
+        $PAGE->requires->js_call_amd('assignsubmission_algorithm/editor', 'initEditor', [$hostid, self::FIELD]);
         return true;
     }
 
@@ -410,15 +411,17 @@ class assign_submission_algorithm extends assign_submission_plugin {
         }
         $hostid = 'assignsubmission_algorithm_view_' . (int) $submission->id;
         $codeconfig = \tiny_algorithm\local\code_language::for_context($this->assignment->get_context());
-        $PAGE->requires->js_call_amd('assignsubmission_algorithm/editor', 'initViewer', [
-            $hostid,
-            (string) $rec->algorithm,
-            current_language(),
-            $codeconfig,
-        ]);
+        $PAGE->requires->js_call_amd('assignsubmission_algorithm/editor', 'initViewer', [$hostid]);
         $results = $this->graders_results($rec);
         $report = $results ? $this->results_report($results) : '';
-        return $report . html_writer::div('', 'assignsubmission_algorithm_container', ['id' => $hostid]);
+        return $report . html_writer::div('', 'assignsubmission_algorithm_container', [
+                'id' => $hostid,
+                'data-payload' => (string) $rec->algorithm,
+                'data-settings' => json_encode([
+                    'lang' => current_language(),
+                    'codeConfig' => $codeconfig,
+                ]),
+            ]);
     }
 
     /**

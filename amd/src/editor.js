@@ -27,6 +27,14 @@ import {TestsPanel} from 'tiny_algorithm/tests';
 import {load as loadStrings} from 'tiny_algorithm/langstrings';
 
 /**
+ * Read the settings that PHP left on the element: js_call_amd is only for short arguments.
+ *
+ * @param {HTMLElement} host
+ * @returns {Object}
+ */
+const readSettings = (host) => JSON.parse(host.dataset.settings || '{}');
+
+/**
  * Decode a base64-encoded model string or return an empty program.
  *
  * @param {string} raw
@@ -45,19 +53,15 @@ const decodeOrEmpty = (raw) => {
  *
  * @param {string} hostId container element id
  * @param {string} fieldName hidden input name
- * @param {string} lang UI language code
- * @param {boolean} hideTools hide code panel and file import/export
- * @param {Object} [codeConfig] site/course code language settings
- * @param {Array} [tests] tests the student may run, [{inputs, expected}]
- * @param {Object} [check] what the tests compare
  */
-export const initEditor = async(hostId, fieldName, lang, hideTools = false, codeConfig = {}, tests = [], check = {}) => {
+export const initEditor = async(hostId, fieldName) => {
     await loadStrings();
     const host = document.getElementById(hostId);
     const input = document.querySelector(`input[name="${fieldName}"]`);
     if (!host || !input) {
         return;
     }
+    const {lang, hideTools = false, codeConfig = {}, tests = [], check = {}} = readSettings(host);
     const program = decodeOrEmpty(input.value);
     const editor = new AlgorithmEditor(host, {
         program,
@@ -78,18 +82,16 @@ export const initEditor = async(hostId, fieldName, lang, hideTools = false, code
 /**
  * Mount the runnable flowchart viewer for teacher grading or submission review.
  *
- * @param {string} hostId container element id
- * @param {string} encoded base64-encoded JSON flowchart model
- * @param {string} lang UI language code
- * @param {Object} [codeConfig] site/course code language settings
+ * @param {string} hostId container element id, with data-payload (the saved flowchart) and data-settings
  */
-export const initViewer = async(hostId, encoded, lang, codeConfig = {}) => {
+export const initViewer = async(hostId) => {
     await loadStrings();
     const host = document.getElementById(hostId);
-    if (!host || !encoded) {
+    if (!host || !host.dataset.payload) {
         return;
     }
-    const program = decodeOrEmpty(encoded);
+    const {lang, codeConfig = {}} = readSettings(host);
+    const program = decodeOrEmpty(host.dataset.payload);
     new AlgorithmRunner(host, program, {
         lang,
         showCode: true,
